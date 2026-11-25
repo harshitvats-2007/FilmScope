@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FilmScope — Indian &amp; Global Movie Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">FS</div>
+      <div>
+        <div class="brand-name">FilmScope</div>
+        <div class="brand-sub">Indian &amp; World Cinema • Web Reviews</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary navigation">
+      <button class="nav-btn active" data-tab="foryou">Recommended</button>
+      <button class="nav-btn" data-tab="latest">Latest Releases</button>
+      <button class="nav-btn" data-tab="discover">Search &amp; Reviews</button>
+      <button class="nav-btn" data-tab="taste">Taste &amp; History</button>
+      <button class="nav-btn" data-tab="scene">Scene Finder</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span id="cloudCountLabel" class="muted-tag">Online index</span>
+      <button id="openSettingsBtn" class="btn btn-outline btn-sm">API Settings</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SEARCH & LIVE WEB REVIEWS -->
+    <section id="tab-discover" class="tab-panel">
+      <div class="search-panel">
+        <h1>Find ratings, type, and reviews for any movie</h1>
+        <p class="subtext">
+          Searches Indian &amp; global cinema live across IMDb, Wikipedia, and press reviews to summarize rating, movie type, and audience reaction.
+        </p>
+
+        <form id="movieSearchForm" class="search-form">
+          <div class="autocomplete-wrap">
+            <input
+              type="text"
+              id="movieSearchInput"
+              placeholder="Search any Hindi, Tamil, Telugu, Malayalam, Kannada, or English movie..."
+              autocomplete="off"
+              required
+            />
+            <div id="suggestBox" class="suggest-box hidden"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="analyzeBtn">Check Reviews</button>
+        </form>
+
+        <div class="quick-row">
+          <span class="label-sm">Popular in India:</span>
+          <button type="button" class="link-chip quick-movie" data-movie="12th Fail">12th Fail</button>
+          <button type="button" class="link-chip quick-movie" data-movie="Drishyam">Drishyam</button>
+          <button type="button" class="link-chip quick-movie" data-movie="Kantara">Kantara</button>
+          <button type="button" class="link-chip quick-movie" data-movie="Maharaja">Maharaja</button>
+          <button type="button" class="link-chip quick-movie" data-movie="3 Idiots">3 Idiots</button>
+          <button type="button" class="link-chip quick-movie" data-movie="Andhadhun">Andhadhun</button>
+          <button type="button" class="link-chip quick-movie" data-movie="Manjummel Boys">Manjummel Boys</button>
+          <button type="button" class="link-chip quick-movie" data-movie="Interstellar">Interstellar</button>
+        </div>
+      </div>
+
+      <div id="analysisLoader" class="loader-box hidden">
+        <div class="spinner"></div>
+        <div>
+          <strong>Fetching online reviews &amp; movie details...</strong>
+          <p class="subtext" style="margin:2px 0 0">Checking Indian press reviews, Wikipedia reception, and metadata.</p>
+        </div>
+      </div>
+
+      <div id="analysisResult" class="hidden"></div>
+    </section>
+
+    <!-- TAB 2: CLOUD-DISCOVERED RECOMMENDATIONS -->
+    <section id="tab-foryou" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2>Recommended for You</h2>
+          <p class="subtext">Discovered live from the internet and ranked by your language, genre taste, and watch history.</p>
+        </div>
+        <div class="head-controls">
+          <label class="check-label">
+            <input type="checkbox" id="excludeWatchedToggle" checked />
+            <span>Hide watched</span>
+          </label>
+          <button class="btn btn-outline btn-sm" id="refreshCloudBtn">Fetch More Online</button>
+          <button class="btn btn-outline btn-sm" id="editTasteShortcut">Edit Taste</button>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <select id="langFilterSelect" class="filter-select" aria-label="Filter by language">
+          <option value="">All Languages</option>
+          <option value="Hindi">Hindi (Bollywood)</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Telugu">Telugu</option>
+          <option value="Malayalam">Malayalam</option>
+          <option value="Kannada">Kannada</option>
+          <option value="Marathi">Marathi</option>
+          <option value="English">English</option>
+        </select>
+
+        <div class="mood-bar" id="moodFilterBar">
+          <button class="mood-pill active" data-mood="">All</button>
+          <button class="mood-pill" data-mood="Suspenseful">Suspenseful</button>
+          <button class="mood-pill" data-mood="Feel-Good">Feel-Good</button>
+          <button class="mood-pill" data-mood="Mind-Bending">Mind-Bending</button>
+          <button class="mood-pill" data-mood="Emotional">Emotional</button>
+          <button class="mood-pill" data-mood="Dark">Dark</button>
+          <button class="mood-pill" data-mood="Funny">Comedy</button>
+        </div>
+      </div>
+
+      <div id="recommendationsGrid" class="poster-grid"></div>
+
+      <div class="section-head" style="margin-top:34px">
+        <div>
+          <h2>Latest Movie Releases</h2>
+          <p class="subtext">New 2025–2026 theatrical &amp; OTT releases in India.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="viewAllLatestBtn">View All Releases</button>
+      </div>
+      <div id="latestPreviewGrid" class="poster-grid"></div>
+    </section>
+
+    <!-- TAB: LATEST RELEASES -->
+    <section id="tab-latest" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Latest Movie Releases (India)</h2>
+          <p class="subtext">Live 2025–2026 releases across Indian theatres and OTT platforms.</p>
+        </div>
+        <div class="head-controls">
+          <select id="latestYearSelect" class="filter-select" aria-label="Release year">
+            <option value="all">2025 – 2026</option>
+            <option value="2026">2026 Only</option>
+            <option value="2025">2025 Only</option>
+          </select>
+          <button class="btn btn-outline btn-sm" id="refreshLatestBtn">Refresh</button>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <div class="mood-bar" id="latestModeBar">
+          <button class="mood-pill active" data-mode="all">All New Releases</button>
+          <button class="mood-pill" data-mode="ott">Streaming on OTT</button>
+          <button class="mood-pill" data-mode="theatres">In Theatres</button>
+        </div>
+      </div>
+
+      <div id="latestGrid" class="poster-grid"></div>
+    </section>
+
+    <!-- TAB 3: TASTE PROFILE & WATCH HISTORY -->
+    <section id="tab-taste" class="tab-panel">
+      <div class="split-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Your Movie Taste</h3>
+            <span class="subtext">Updates live recommendations</span>
+          </div>
+
+          <div class="field">
+            <label>Preferred Languages &amp; Industries</label>
+            <div id="tasteLangPicker" class="pill-picker"></div>
+          </div>
+
+          <div class="field">
+            <label>Favorite Genres</label>
+            <div id="tasteGenresPicker" class="pill-picker"></div>
+          </div>
+
+          <div class="field">
+            <label>Preferred Moods</label>
+            <div id="tasteVibesPicker" class="pill-picker"></div>
+          </div>
+
+          <div class="field-row-3">
+            <div class="field">
+              <label for="pacingSelect">Pacing</label>
+              <select id="pacingSelect">
+                <option value="Any">Any</option>
+                <option value="Fast">Fast</option>
+                <option value="Medium">Medium</option>
+                <option value="Slow-Burn">Slow-Burn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="eraSelect">Release Era</label>
+              <select id="eraSelect">
+                <option value="Any">Any Era</option>
+                <option value="Modern (2015+)">2015 – Present</option>
+                <option value="2000s-2014">2000 – 2014</option>
+                <option value="Classic (<2000)">Before 2000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="minRatingRange">Min Rating: <strong id="minRatingVal">7.0</strong></label>
+              <input type="range" id="minRatingRange" min="5.0" max="8.8" step="0.2" value="7.0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bioNotesInput">Extra taste notes (optional)</label>
+            <textarea id="bioNotesInput" rows="2" placeholder="e.g., Malayalam investigation thrillers, campus dramas, heist movies..."></textarea>
+          </div>
+
+          <div class="actions-row">
+            <button id="saveTasteBtn" class="btn btn-primary">Save Preferences</button>
+            <span id="tasteSaveStatus" class="subtext"></span>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Taste Summary</h3>
+              <span class="subtext" id="dnaStatsLabel">0 watched</span>
+            </div>
+            <div id="tasteDnaContainer" class="dna-bars"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Watch History</h3>
+              <span class="subtext">Used to refine picks</span>
+            </div>
+            <div class="history-add">
+              <input type="text" id="quickHistoryInput" placeholder="Add any movie you watched..." />
+              <button class="btn btn-outline btn-sm" id="quickLogLikedBtn">Liked</button>
+              <button class="btn btn-outline btn-sm" id="quickLogDislikedBtn">Disliked</button>
+            </div>
+            <div id="watchHistoryList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SCENE FINDER CHATBOT -->
+    <section id="tab-scene" class="tab-panel">
+      <div class="chat-layout">
+        <aside class="panel">
+          <h3>Find Movie by Scene</h3>
+          <p class="subtext">
+            Describe a scene you remember or upload a screenshot from the movie. Works across Indian and international films online.
+          </p>
+          <div class="sample-list">
+            <span class="label-sm">Example clues:</span>
+            <button class="sample-btn" data-prompt="Two friends reunite near a blue mountain lake in Ladakh with a yellow scooter">
+              Friends reunite at a blue lake in Ladakh with a yellow scooter
+            </button>
+            <button class="sample-btn" data-prompt="Cable TV operator fakes a family trip to Panaji with bus tickets and a sermon on October 2">
+              Family rehearses a fake trip to Panaji on October 2
+            </button>
+            <button class="sample-btn" data-prompt="Barber goes to a police station to report his stolen iron dustbin named Lakshmi">
+              Barber reports a stolen iron dustbin named Lakshmi
+            </button>
+            <button class="sample-btn" data-prompt="Blind pianist plays piano while murderers clean a dead body nearby">
+              Blind pianist plays while a body is cleaned up
+            </button>
+            <button class="sample-btn" data-prompt="Astronauts land on a water planet where 1 hour equals 7 years">
+              Water planet where 1 hour is 7 years
+            </button>
+          </div>
+        </aside>
+
+        <div class="panel chat-box">
+          <div id="chatMessages" class="chat-messages">
+            <div class="msg msg-bot">
+              <div class="msg-bubble">
+                <strong>Scene Finder</strong>
+                <p>Tell me what happens in the scene, or attach a screenshot below, and I will search online film plots to identify the movie.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="sceneChatForm" class="chat-composer">
+            <div id="imagePreviewWrap" class="image-preview hidden">
+              <img id="sceneImagePreview" src="" alt="Scene upload preview" />
+              <button type="button" id="clearSceneImageBtn" class="clear-img-btn" title="Remove">×</button>
+            </div>
+            <div class="composer-row">
+              <label class="upload-label">
+                Attach Image
+                <input type="file" id="sceneImageInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              </label>
+              <input type="text" id="sceneTextInput" placeholder="Describe the scene, characters, or plot detail..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary" id="sceneSendBtn">Search</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WHERE TO WATCH MODAL -->
+  <div id="watchModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 id="watchModalTitle">Where to Watch</h3>
+        <button id="closeWatchModalBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div id="watchModalBody" class="subtext">Checking Indian OTT platforms...</div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3>Optional API Keys</h3>
+        <button id="closeSettingsBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <p class="subtext">
+        The app works automatically using live web endpoints. Adding a free Gemini API key improves direct screenshot recognition; an OMDb key adds extra IMDb scores.
+      </p>
+      <div class="field">
+        <label for="geminiKeyInput">Gemini API Key (optional)</label>
+        <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+      </div>
+      <div class="field">
+        <label for="omdbKeyInput">OMDb API Key (optional)</label>
+        <input type="password" id="omdbKeyInput" placeholder="e.g. 1a2b3c4d" />
+      </div>
+      <div class="actions-row">
+        <button id="saveSettingsBtn" class="btn btn-primary">Save</button>
+        <span id="settingsMsg" class="subtext"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

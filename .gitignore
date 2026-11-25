@@ -1,0 +1,27 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+
+# Runtime database and uploads
+data/
+
+# Project report & presentation artifacts
+*.docx
+*.pdf
+*.pptx
+~$*
+
+# IDE / OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
