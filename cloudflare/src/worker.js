@@ -98,6 +98,27 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    if (path === "/og-image.png" && request.method === "GET") {
+      const cache = caches.default;
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const upstream = await fetch(
+        "https://raw.githubusercontent.com/harshitvats-2007/FilmScope/main/cloudflare/public/og-image.png"
+      );
+      if (upstream.ok) {
+        const resp = new Response(upstream.body, {
+          headers: {
+            "Content-Type": "image/png",
+            "Cache-Control": "public, max-age=86400",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+        ctx.waitUntil(cache.put(request, resp.clone()));
+        return resp;
+      }
+      return new Response("Not found", { status: 404 });
+    }
+
     if (!path.startsWith("/api/")) {
       return env.ASSETS.fetch(request);
     }

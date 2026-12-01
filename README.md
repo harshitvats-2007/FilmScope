@@ -1,6 +1,8 @@
 # FilmScope — Indian & Global Movie Review & Recommendation App
 
-A Python + Flask college mini-project that dynamically pulls movie metadata, posters, and reviews from the internet (IMDb Suggest, Wikipedia, Google News India, and optional OMDb/Gemini), ranks movies by your personal taste and watch history, and finds movies from scene descriptions or uploaded screenshots.
+**Live Demo (Always-On Cloudflare Edge):** https://filmscope.harshitvats.workers.dev
+
+A Python + Flask college mini-project (with an always-on Cloudflare Workers + D1 edge deployment) that dynamically pulls movie metadata, posters, and reviews from the internet (IMDb Suggest, Wikipedia, Google News India, JustWatch OTT, and optional OMDb/Gemini), ranks movies by your personal taste and watch history, and finds movies from scene descriptions or uploaded screenshots.
 
 ---
 

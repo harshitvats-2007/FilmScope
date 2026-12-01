@@ -3,7 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FilmScope — Indian &amp; Global Movie Finder</title>
+  <title>FilmScope — Indian &amp; Global Movie Finder, Live Reviews &amp; OTT Guide</title>
+  <meta name="description" content="Discover Hindi, Tamil, Telugu, Malayalam, Kannada, and English movies on FilmScope. Get live web review sentiment ratings, Indian OTT streaming links (JioHotstar, Netflix, Prime Video), personalized recommendations, and scene-based movie lookup." />
+  <meta name="keywords" content="FilmScope, Indian movie recommendations, Hindi Tamil Telugu Malayalam movie reviews, where to watch India OTT, latest movie releases India, scene finder movie search, Harshit Vats" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Harshit Vats" />
+  <meta name="theme-color" content="#e5a93c" />
+  <link rel="canonical" href="https://filmscope.harshitvats.workers.dev/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FilmScope" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="FilmScope — Indian &amp; Global Movie Finder, Live Reviews &amp; OTT Guide" />
+  <meta property="og:description" content="Search any movie for live Indian &amp; global review sentiment, streaming OTT links, personalized TF-IDF picks, and scene-based movie identification." />
+  <meta property="og:url" content="https://filmscope.harshitvats.workers.dev/" />
+  <meta property="og:image" content="https://filmscope.harshitvats.workers.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FilmScope — Indian &amp; Global Movie Finder" />
+  <meta name="twitter:description" content="Live movie review sentiment, Indian OTT streaming finder, personalized picks, and scene lookup." />
+  <meta name="twitter:image" content="https://filmscope.harshitvats.workers.dev/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "FilmScope",
+        "url": "https://filmscope.harshitvats.workers.dev/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://filmscope.harshitvats.workers.dev/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "FilmScope",
+        "url": "https://filmscope.harshitvats.workers.dev/",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["en", "hi", "ta", "te", "ml", "kn", "mr", "bn", "ko", "ja"],
+        "description": "Cloud-backed Indian & global movie review analyzer, hybrid recommender, latest releases tracker, and scene finder.",
+        "author": {
+          "@type": "Person",
+          "name": "Harshit Vats"
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +91,7 @@
     <!-- TAB 1: SEARCH & LIVE WEB REVIEWS -->
     <section id="tab-discover" class="tab-panel">
       <div class="search-panel">
-        <h1>Find ratings, type, and reviews for any movie</h1>
+        <h2>Find ratings, type, and reviews for any movie</h2>
         <p class="subtext">
           Searches Indian &amp; global cinema live across IMDb, Wikipedia, and press reviews to summarize rating, movie type, and audience reaction.
         </p>
@@ -84,7 +138,7 @@
     <section id="tab-foryou" class="tab-panel active">
       <div class="section-head">
         <div>
-          <h2>Recommended for You</h2>
+          <h1>Recommended for You</h1>
           <p class="subtext">Discovered live from the internet and ranked by your language, genre taste, and watch history.</p>
         </div>
         <div class="head-controls">
@@ -301,6 +355,18 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>FilmScope</strong> — Live Indian &amp; World Cinema Review Analyzer, Hybrid TF-IDF Recommender, Indian OTT Guide (Netflix, Prime Video, JioHotstar, ZEE5, SonyLIV), and Multimodal Scene Finder across Hindi, Tamil, Telugu, Malayalam, Kannada, Marathi, Bengali, English, Korean, and Japanese films.
+      <a href="https://github.com/harshitvats-2007/FilmScope" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </p>
+  </footer>
+  <noscript>
+    <div class="container">
+      <p>FilmScope works best with JavaScript enabled to search live movie reviews across IMDb, Wikipedia, Indian press reviews, and OTT platforms.</p>
+    </div>
+  </noscript>
 
   <!-- WHERE TO WATCH MODAL -->
   <div id="watchModal" class="modal hidden" role="dialog" aria-modal="true">

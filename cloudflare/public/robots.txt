@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://filmscope.harshitvats.workers.dev/sitemap.xml

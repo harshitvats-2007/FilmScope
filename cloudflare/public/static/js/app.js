@@ -123,6 +123,13 @@ async function analyzeMovie(query, refresh = false) {
     const data = await apiJson(`/api/movie/analyze?q=${encodeURIComponent(query)}&refresh=${refresh ? 1 : 0}`);
     state.lastAnalyzed = data;
     renderAnalysisResult(data);
+    document.title = `${data.title || query} Reviews & Where to Watch — FilmScope`;
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.delete("tab");
+      nextUrl.searchParams.set("q", data.title || query);
+      window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search);
+    } catch {}
   } catch (err) {
     showToast(err.message);
   } finally {
@@ -638,6 +645,18 @@ function clearSceneImage() {
 
 document.addEventListener("DOMContentLoaded", () => {
   bootstrap();
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = (params.get("q") || "").trim();
+    const initialTab = (params.get("tab") || "").trim();
+    if (initialQuery) {
+      analyzeMovie(initialQuery);
+    } else if (["foryou", "latest", "discover", "taste", "scene"].includes(initialTab)) {
+      switchTab(initialTab);
+      if (initialTab === "latest") loadLatestReleases();
+    }
+  } catch {}
 
   $$(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   $("#editTasteShortcut").addEventListener("click", () => switchTab("taste"));
