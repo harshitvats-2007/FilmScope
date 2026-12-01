@@ -1,0 +1,7 @@
+{
+  "name": "filmscope-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers + D1 + Static Assets deployment for FilmScope"
+}

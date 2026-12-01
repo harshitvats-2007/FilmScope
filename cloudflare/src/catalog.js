@@ -1,0 +1,181 @@
+/**
+ * Taxonomy constants and offline fallback catalog for FilmScope Worker.
+ */
+
+export const ALL_GENRES = [
+  "Thriller",
+  "Drama",
+  "Comedy",
+  "Mystery",
+  "Action",
+  "Crime",
+  "Romance",
+  "Sci-Fi",
+  "Horror",
+  "Biography",
+  "Adventure",
+  "Family",
+];
+
+export const ALL_VIBES = [
+  "Suspenseful",
+  "Feel-Good",
+  "Emotional",
+  "Mind-Bending",
+  "Dark",
+  "Mass / Entertainer",
+  "Thought-Provoking",
+  "Heartwarming",
+  "Funny",
+  "Gritty",
+  "Romantic",
+  "Visually Rich",
+];
+
+export const ALL_LANGUAGES = [
+  "Hindi",
+  "Tamil",
+  "Telugu",
+  "Malayalam",
+  "Kannada",
+  "Marathi",
+  "Bengali",
+  "English",
+  "Korean",
+  "Japanese",
+];
+
+export const DEFAULT_TASTE = {
+  favorite_genres: ["Thriller", "Drama", "Mystery", "Comedy"],
+  preferred_vibes: ["Suspenseful", "Feel-Good", "Mind-Bending"],
+  preferred_pacing: "Any",
+  preferred_languages: ["Hindi", "Tamil", "Telugu", "Malayalam", "English"],
+  min_rating: 7.0,
+  era_preference: "Any",
+  disliked_genres: [],
+  bio_notes: "",
+};
+
+export const OFFLINE_FALLBACK_MOVIES = [
+  {
+    id: "12th-fail-2023",
+    title: "12th Fail",
+    year: 2023,
+    genres: ["Drama", "Biography"],
+    vibes: ["Emotional", "Feel-Good", "Heartwarming"],
+    pacing: "Medium",
+    language: "Hindi",
+    director: "Vidhu Vinod Chopra",
+    cast: ["Vikrant Massey", "Medha Shankr"],
+    base_rating: 8.8,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/f/f2/12th_Fail_poster.jpeg",
+    overview:
+      "Based on the true story of Manoj Kumar Sharma, who overcame extreme poverty to clear the UPSC Civil Services exam and become an IPS officer.",
+  },
+  {
+    id: "drishyam-2015",
+    title: "Drishyam",
+    year: 2015,
+    genres: ["Thriller", "Crime", "Mystery"],
+    vibes: ["Suspenseful", "Mind-Bending"],
+    pacing: "Medium",
+    language: "Hindi",
+    director: "Nishikant Kamat",
+    cast: ["Ajay Devgn", "Tabu", "Shriya Saran"],
+    base_rating: 8.2,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/8/8a/Drishyam_2015_film.jpg",
+    overview:
+      "A resourceful cable TV operator uses movie plots and fabricated alibis to protect his family after an unexpected crime.",
+  },
+  {
+    id: "andhadhun-2018",
+    title: "Andhadhun",
+    year: 2018,
+    genres: ["Thriller", "Crime", "Mystery"],
+    vibes: ["Suspenseful", "Dark", "Mind-Bending"],
+    pacing: "Fast",
+    language: "Hindi",
+    director: "Sriram Raghavan",
+    cast: ["Ayushmann Khurrana", "Tabu", "Radhika Apte"],
+    base_rating: 8.2,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/4/47/Andhadhun_poster.jpg",
+    overview:
+      "A pianist pretending to be blind becomes the unwilling witness to a murder, spiralling into dark twists.",
+  },
+  {
+    id: "kantara-2022",
+    title: "Kantara",
+    year: 2022,
+    genres: ["Action", "Drama", "Thriller"],
+    vibes: ["Dark", "Visually Rich", "Mass / Entertainer"],
+    pacing: "Medium",
+    language: "Kannada",
+    director: "Rishab Shetty",
+    cast: ["Rishab Shetty", "Sapthami Gowda", "Kishore"],
+    base_rating: 8.2,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/8/84/Kantara_poster.jpeg",
+    overview:
+      "Set in coastal Karnataka, a Kambala champion clashes with a forest officer while ancient folklore and Bhoota Kola traditions awaken.",
+  },
+  {
+    id: "3-idiots-2009",
+    title: "3 Idiots",
+    year: 2009,
+    genres: ["Comedy", "Drama"],
+    vibes: ["Feel-Good", "Funny", "Heartwarming"],
+    pacing: "Medium",
+    language: "Hindi",
+    director: "Rajkumar Hirani",
+    cast: ["Aamir Khan", "R. Madhavan", "Sharman Joshi"],
+    base_rating: 8.4,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg",
+    overview:
+      "Two friends search for their long-lost engineering college buddy who taught them to pursue excellence over rote learning.",
+  },
+  {
+    id: "maharaja-2024",
+    title: "Maharaja",
+    year: 2024,
+    genres: ["Thriller", "Crime", "Drama"],
+    vibes: ["Suspenseful", "Dark", "Mind-Bending"],
+    pacing: "Medium",
+    language: "Tamil",
+    director: "Nithilan Saminathan",
+    cast: ["Vijay Sethupathi", "Anurag Kashyap"],
+    base_rating: 8.4,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/8/82/Maharaja_2024_film_poster.jpg",
+    overview:
+      "A quiet barber walks into a police station to report a stolen iron dustbin named Lakshmi, triggering a nonlinear mystery.",
+  },
+  {
+    id: "interstellar-2014",
+    title: "Interstellar",
+    year: 2014,
+    genres: ["Sci-Fi", "Drama", "Adventure"],
+    vibes: ["Emotional", "Visually Rich", "Mind-Bending"],
+    pacing: "Medium",
+    language: "English",
+    director: "Christopher Nolan",
+    cast: ["Matthew McConaughey", "Anne Hathaway"],
+    base_rating: 8.7,
+    poster_url: "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
+    overview:
+      "Astronauts travel through a wormhole near Saturn in search of a new home for humanity.",
+  },
+  {
+    id: "inception-2010",
+    title: "Inception",
+    year: 2010,
+    genres: ["Sci-Fi", "Action", "Thriller"],
+    vibes: ["Mind-Bending", "Suspenseful"],
+    pacing: "Fast",
+    language: "English",
+    director: "Christopher Nolan",
+    cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt"],
+    base_rating: 8.8,
+    poster_url:
+      "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg",
+    overview:
+      "A thief who enters people's dreams to steal secrets is tasked with planting an idea instead.",
+  },
+];
